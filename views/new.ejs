@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add New Item</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark px-3">
+        <a class="navbar-brand" href="/canteen"> Canteen</a>
+    </nav>
+
+    <div class="container mt-4" style="max-width: 500px;">
+        <h2>Add New Item</h2>
+
+        <% if (error && error.length) { %>
+            <div class="alert alert-danger">
+                <%= error %>
+            </div>
+            <% } %>
+
+                <form action="/canteen" method="POST">
+                    <div class="mb-3">
+                        <label>Food Name</label>
+                        <input type="text" name="FoodName" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Price (₹)</label>
+                        <input type="number" name="price" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Image URL</label>
+                        <input type="text" name="image" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Add Item</button>
+                    <a href="/canteen" class="btn btn-secondary">Cancel</a>
+                </form>
+    </div>
+
+</body>
+
+</html>
